@@ -41,7 +41,8 @@ def predict_price():
 
     bedrooms = bedrooms_entry.get()
     bathrooms = bathrooms_entry.get()
-    sqft = sqft_entry.get()
+
+    sqft_lot = sqft_lot_entry.get()
     #price = model.predict(user_data)
     if None in formatted_user_data:
         result_label.config(
@@ -51,16 +52,16 @@ def predict_price():
         # Placeholder prediction
         result_label.config(
             text=f"Prediction would be calculated here\n"
-                f"Bedrooms: {bedrooms}, Bathrooms: {bathrooms}, Sq Ft: {sqft}\n"
+                f"Bedrooms: {bedrooms}, Bathrooms: {bathrooms}, Sq Ft: {sqft_lot}\n"
                 #f"{price}"
         )
 
-# Create window
+#Create window
 root = tk.Tk()
 root.title("House Price Predictor")
 root.geometry("500x400")
 
-# Title
+#Title
 title_label = tk.Label(
     root,
     text="House Price Predictor",
@@ -68,24 +69,68 @@ title_label = tk.Label(
 )
 title_label.pack(pady=20)
 
-# Input frame
+#Input frame
 input_frame = tk.Frame(root)
 input_frame.pack(pady=10)
 
-# Bedrooms
+#Bedrooms
 tk.Label(input_frame, text="Bedrooms:").grid(row=0, column=0, padx=10, pady=5, sticky="e")
 bedrooms_entry = tk.Entry(input_frame)
 bedrooms_entry.grid(row=0, column=1, padx=10, pady=5)
 
-# Bathrooms
+#Bathrooms
 tk.Label(input_frame, text="Bathrooms:").grid(row=1, column=0, padx=10, pady=5, sticky="e")
 bathrooms_entry = tk.Entry(input_frame)
 bathrooms_entry.grid(row=1, column=1, padx=10, pady=5)
 
-# Square Footage
-tk.Label(input_frame, text="Square Footage:").grid(row=2, column=0, padx=10, pady=5, sticky="e")
-sqft_entry = tk.Entry(input_frame)
-sqft_entry.grid(row=2, column=1, padx=10, pady=5)
+#Square Footage Living
+tk.Label(input_frame, text="Living Area Square Footage:").grid(row=2, column=0, padx=10, pady=5, sticky="e")
+sqft_living_entry = tk.Entry(input_frame)
+sqft_living_entry.grid(row=2, column=1, padx=10, pady=5)
+
+#Square Footage Lot
+tk.Label(input_frame, text="Lot Square Footage:").grid(row=3, column=0, padx=10, pady=5, sticky="e")
+sqft_lot_entry = tk.Entry(input_frame)
+sqft_lot_entry.grid(row=3, column=1, padx=10, pady=5)
+
+#Square Footage Basement
+tk.Label(input_frame, text="Basement Square Footage:").grid(row=4, column=0, padx=10, pady=5, sticky="e")
+sqft_basement_entry = tk.Entry(input_frame)
+sqft_basement_entry.grid(row=4, column=1, padx=10, pady=5)
+
+#Floors
+tk.Label(input_frame, text="Number of Floors:").grid(row=5, column=0, padx=10, pady=5, sticky="e")
+floors_entry = tk.Entry(input_frame)
+floors_entry.grid(row=5, column=1, padx=10, pady=5)
+
+#Year Built
+tk.Label(input_frame, text="Year Built:").grid(row=6, column=0, padx=10, pady=5, sticky="e")
+yr_built_entry = tk.Entry(input_frame)
+yr_built_entry.grid(row=6, column=1, padx=10, pady=5)
+
+#Latitude
+tk.Label(input_frame, text="Latitude:").grid(row=7, column=0, padx=10, pady=5, sticky="e")
+lat_entry = tk.Entry(input_frame)
+lat_entry.grid(row=7, column=1, padx=10, pady=5)
+
+#Longitude
+tk.Label(input_frame, text="Longitude:").grid(row=8, column=0, padx=10, pady=5, sticky="e")
+long_entry = tk.Entry(input_frame)
+long_entry.grid(row=8, column=1, padx=10, pady=5)
+
+# Waterfront
+waterfront_var = tk.BooleanVar()
+
+tk.Label(input_frame, text="Waterfront:").grid(
+    row=9, column=0, padx=10, pady=5, sticky="e"
+)
+
+waterfront_checkbox = tk.Checkbutton(
+    input_frame,
+    text="Yes",
+    variable=waterfront_var
+)
+waterfront_checkbox.grid(row=9, column=1, padx=10, pady=5, sticky="w")
 
 # Predict button
 predict_button = ttk.Button(
