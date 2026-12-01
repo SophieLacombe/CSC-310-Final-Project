@@ -15,7 +15,7 @@ house_df['renovated'] = (house_df['yr_renovated'] > 0).astype(int)
 y = house_df['price']
 
 #Pick columns that will be the predictors (view, condition, and grade will be sliders)
-predictors = ['bedrooms', 'bathrooms', 'sqft_living', 'sqft_lot', 'floors', 'yr_built', 'lat', 'long', 'sqft_basement', 'waterfront', 'renovated', 'view', 'condition', 'grade']
+predictors = ['bedrooms', 'bathrooms', 'sqft_living', 'sqft_lot', 'floors', 'yr_built', 'sqft_basement', 'waterfront', 'renovated', 'view', 'condition', 'grade']
 X = house_df[predictors]
 
 #Set a random state and split the data (80-20) into train and test sets
