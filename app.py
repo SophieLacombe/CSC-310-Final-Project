@@ -22,6 +22,7 @@ def initializePredictors():
    
     return data
 
+#Get user data and check for invalid inputs
 def getUserData(data):
     if bedrooms_entry.get().isdigit():
         data['bedrooms'] = int(bedrooms_entry.get())
