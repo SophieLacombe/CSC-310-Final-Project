@@ -3,7 +3,7 @@ from tkinter import ttk
 import warnings
 import joblib
 
-'''This file does not import pandas (so that anyone else running this file does not have to dowload the library).This means that user inputs are not passed to the model in a dataframe. This causes a warning to be displayed since feature names are not provided. The model still works an can take user inputs. The only real 'danger' is that arguments could be passed to the model in the wrong order. Since the scope of this project is rather small this is not a major issue as the argument order can be maintained manually. The code below stops this specific warning from appearing every tme the code is run.'''
+'''This file does not import pandas (so that anyone else running this file does not have to dowload the library).This means that user inputs are not passed to the model in a dataframe. This causes a warning to be displayed since feature names are not provided. The model still works and can take user inputs. The only real 'danger' is that arguments could be passed to the model in the wrong order. Since the scope of this project is rather small this is not a major issue as the argument order can be maintained manually. The code below stops this specific warning from appearing every tme the code is run.'''
 warnings.filterwarnings(
     "ignore",
     message="X does not have valid feature names"
